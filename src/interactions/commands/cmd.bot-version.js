@@ -1,4 +1,4 @@
-import { ContainerBuilder, MessageFlags, PermissionFlagsBits, TextDisplayBuilder } from 'discord.js'
+import { MessageFlags, PermissionFlagsBits, TextDisplayBuilder } from 'discord.js'
 import metadata from '../../../package.json' with { type: 'json' }
 
 export default {
@@ -9,8 +9,7 @@ export default {
   execute (interaction) {
     return interaction.reply({
       components: [
-        new ContainerBuilder()
-          .addTextDisplayComponents(new TextDisplayBuilder().setContent(`Currently running version \`${metadata.version}\``))
+        new TextDisplayBuilder().setContent(`Currently running version ${metadata.version}`)
       ], flags: [MessageFlags.Ephemeral, MessageFlags.IsComponentsV2]
     })
   }

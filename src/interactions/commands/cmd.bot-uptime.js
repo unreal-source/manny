@@ -1,4 +1,4 @@
-import { ContainerBuilder, MessageFlags, PermissionFlagsBits, TextDisplayBuilder } from 'discord.js'
+import { MessageFlags, PermissionFlagsBits, TextDisplayBuilder } from 'discord.js'
 import ms from 'ms'
 
 export default {
@@ -10,9 +10,9 @@ export default {
     const uptime = ms(client.uptime, { long: true })
     return interaction.reply({
       components: [
-        new ContainerBuilder()
-          .addTextDisplayComponents(new TextDisplayBuilder().setContent(`Manny has been online for **${uptime}**`))
-      ], flags: [MessageFlags.Ephemeral, MessageFlags.IsComponentsV2]
+        new TextDisplayBuilder().setContent(`Up for **${uptime}**`)
+      ],
+      flags: [MessageFlags.Ephemeral, MessageFlags.IsComponentsV2]
     })
   }
 }

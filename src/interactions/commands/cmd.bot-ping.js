@@ -1,15 +1,14 @@
-import { ContainerBuilder, MessageFlags, PermissionFlagsBits, TextDisplayBuilder } from 'discord.js'
+import { MessageFlags, PermissionFlagsBits, TextDisplayBuilder } from 'discord.js'
 
 export default {
   interaction: 'slash',
   name: 'ping',
-  description: 'Check Manny\'s latency.',
+  description: 'Check Manny\'s pulse.',
   permissions: PermissionFlagsBits.BanMembers,
   async execute (interaction, client) {
     const response = await interaction.reply({
       components: [
-        new ContainerBuilder()
-          .addTextDisplayComponents(new TextDisplayBuilder().setContent(':ping_pong:  Ping...'))
+        new TextDisplayBuilder().setContent(':ping_pong:  Ping...')
       ],
       flags: [MessageFlags.Ephemeral, MessageFlags.IsComponentsV2],
       withResponse: true
@@ -21,10 +20,9 @@ export default {
 
     return interaction.editReply({
       components: [
-        new ContainerBuilder()
-          .addTextDisplayComponents(new TextDisplayBuilder().setContent(`:ping_pong:  Ping... Pong! Roundtrip took **${roundtrip}ms**. Discord API heartbeat is **${heartbeatDisplay}**.`))
+        new TextDisplayBuilder().setContent(`:ping_pong:  Ping... Pong! Roundtrip took **${roundtrip}ms**. Discord API heartbeat is **${heartbeatDisplay}**.`)
       ],
-      flags: [MessageFlags.Ephemeral, MessageFlags.IsComponentsV2],
+      flags: [MessageFlags.Ephemeral, MessageFlags.IsComponentsV2]
     })
   }
 }
