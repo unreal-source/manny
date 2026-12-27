@@ -4,11 +4,11 @@ import { InteractionCollector, InteractionType } from 'discord.js'
  * @param {client} client - The client on which to collect interactions
  * @param {interaction} interaction - The interaction that created the modal
 */
-export function createModalCollector (client, interaction) {
-  return new InteractionCollector(client, {
+export function createModalCollector (interaction) {
+  return new InteractionCollector(interaction.client, {
     channel: interaction.channel,
     guild: interaction.guild,
-    interactionType: InteractionType.modalSubmit,
+    interactionType: InteractionType.ModalSubmit,
     max: 1
   })
 }
