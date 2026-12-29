@@ -4,6 +4,6 @@ export default {
   event: 'error',
   emitter: 'client',
   execute (error) {
-    log.error('client', error)
+    return log.error('client', `${error.name}: ${error.message}`)
   }
 }
