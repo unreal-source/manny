@@ -24,7 +24,7 @@
     "discord.js": "^14.29.0",
     "evlog": "^2.41.0",
     "fastify": "^5.12.7",
-    "hiei.js": "^2.0.0-beta.5",
+    "hiei.js": "2.0.0-beta.6",
     "html-to-md": "^0.8.5",
     "js-yaml": "^4.1.0",
     "ms": "^2.1.3",
