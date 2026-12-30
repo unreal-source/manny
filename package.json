@@ -21,6 +21,7 @@
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "7",
     "@sentry/node": "^10.78.2",
+    "croner": "^11.2.1",
     "discord.js": "^14.29.0",
     "evlog": "^2.41.0",
     "fastify": "^5.12.7",
