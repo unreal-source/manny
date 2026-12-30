@@ -29,7 +29,8 @@ const client = new Client({
 client.suspects = new Map()
 
 createInteractionHandler(client, {
-  commandsDirectory: 'src/interactions/commands'
+  commandsDirectory: 'src/interactions/commands',
+  modalsDirectory: 'src/interactions/modals'
 })
 
 createEventHandler(client, {
