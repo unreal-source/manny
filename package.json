@@ -13,7 +13,7 @@
     "start": "nub src/manny.js"
   },
   "dependencies": {
-    "@discordjs/builders": "^1.14.1",
+    "@discordjs/builders": "^1.16.0",
     "@fastify/cors": "^11.3.1",
     "@fastify/helmet": "^13.2.0",
     "@fastify/rate-limit": "^11.2.1",
@@ -32,7 +32,7 @@
     "pg": "^8.23.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.12",
+    "@biomejs/biome": "2.6.12",
     "prisma": "7"
   }
 }
