@@ -48,7 +48,7 @@ export default {
       const bansSummary = bans.length !== 1 ? `${bans.length} bans` : '1 ban'
 
       const sortedRecords = sortByKey(records, 'createdAt')
-      const history = sortedRecords.map((record, index) => {
+      const history = sortedRecords.map(record => {
         return `[${record.id}](${record.reference}) • ${record.action} by ${record.moderator} ${time(record.createdAt, 'R')}\nReason: ${record.reason}`
       }).join('\n\n')
 
