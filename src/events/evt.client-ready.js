@@ -1,7 +1,7 @@
 import { Cron } from 'croner'
 import { EmbedBuilder } from 'discord.js'
 import { log } from 'evlog'
-import prisma from '../utilities/prisma-client.js'
+import { prisma } from '../utilities/prisma-client.js'
 
 export default {
   event: 'clientReady',
@@ -12,7 +12,7 @@ export default {
     log.info('client', `${client.user.username} [${client.user.id}] connected to ${guild.name} [${guild.id}]`)
 
     // Remove expired strikes
-    Cron('@daily', async () => {
+    new Cron('*/5 * * * *', async () => {
       const now = new Date()
       const activeStrikes = await prisma.case.findMany({
         where: {
