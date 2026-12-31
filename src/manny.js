@@ -1,7 +1,6 @@
 import * as Sentry from '@sentry/node'
 import { Client, GatewayIntentBits } from 'discord.js'
 import { createInteractionHandler, createEventHandler } from 'hiei.js'
-// import api from './api/server.js'
 import { initLogger } from 'evlog'
 import { createSentryDrain } from 'evlog/sentry'
 
@@ -38,6 +37,3 @@ createEventHandler(client, {
 })
 
 await client.login(process.env.TOKEN)
-
-// api.configure(client)
-// api.start()
