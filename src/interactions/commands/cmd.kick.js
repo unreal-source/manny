@@ -1,6 +1,5 @@
-import { EmbedBuilder, MessageFlags, PermissionFlagsBits, time } from 'discord.js'
+import { EmbedBuilder, MessageFlags, PermissionFlagsBits } from 'discord.js'
 import { log } from 'evlog'
-import ms from 'ms'
 import { prisma } from '../../utilities/prisma-client.js'
 
 export default {
@@ -72,7 +71,8 @@ export default {
 
       try {
         await member.send({ embeds: [notification] })
-      } catch (e) {
+      } catch (error) {
+        log.error('kick-notification-failed', error.stack)
         await interaction.followUp({
           content: ':warning: The user wasn\'t notified because they\'re not accepting direct messages.',
           flags: MessageFlags.Ephemeral

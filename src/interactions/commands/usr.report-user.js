@@ -1,4 +1,4 @@
-import { ActionRowBuilder, EmbedBuilder, MessageFlags, ModalBuilder, PermissionFlagsBits, TextDisplayBuilder, TextInputBuilder, TextInputStyle, channelMention, roleMention, userMention, time } from 'discord.js'
+import { ActionRowBuilder, EmbedBuilder, MessageFlags, ModalBuilder, PermissionFlagsBits, TextDisplayBuilder, TextInputBuilder, TextInputStyle, channelMention, roleMention, userMention } from 'discord.js'
 import { createModalCollector } from '../../utilities/discord-util.js'
 import { log } from 'evlog'
 
@@ -15,7 +15,7 @@ export default {
 
     const reasonInput = new TextInputBuilder()
       .setCustomId('reason')
-      .setLabel('Reason for reporting user')
+      .setLabel(`Reason for reporting ${user.displayName}`)
       .setStyle(TextInputStyle.Paragraph)
 
     const firstRow = new ActionRowBuilder().addComponents(reasonInput)

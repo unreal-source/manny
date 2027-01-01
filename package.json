@@ -8,7 +8,6 @@
     "node": "^26.15.1"
   },
   "scripts": {
-    "proxy": "ngrok http 3210 --url https://factual-great-tapir.ngrok-free.app",
     "lint": "biome lint ./src",
     "start": "nub src/manny.js"
   },

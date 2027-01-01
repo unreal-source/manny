@@ -100,7 +100,8 @@ export default {
 
       try {
         await member.send({ embeds: [notification] })
-      } catch (e) {
+      } catch (error) {
+        log.error('ban-notification-failed', error.stack)
         canNotify = false
       }
 

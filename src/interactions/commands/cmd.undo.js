@@ -140,7 +140,8 @@ export default {
 
           try {
             await member.send({ embeds: [notification] })
-          } catch (e) {
+          } catch (error) {
+            log.error('undo-timeout-notification-failed', error.stack)
             await interaction.followUp({
               content: ':warning: The user wasn\'t notified because they\'re not accepting direct messages.',
               flags: MessageFlags.Ephemeral
@@ -245,7 +246,8 @@ export default {
 
         try {
           await member.send({ embeds: [notification] })
-        } catch (e) {
+        } catch (error) {
+          log.error('undo-strike-notification-failed', error.stack)
           await interaction.followUp({
             content: ':warning: The user wasn\'t notified because they\'re not accepting direct messages.',
             flags: MessageFlags.Ephemeral
