@@ -1,37 +1,31 @@
 {
   "name": "manny",
-  "version": "3.5.4",
+  "version": "4.0.0",
   "description": "Everyone's favorite mannequin",
   "type": "module",
   "main": "src/manny.js",
   "engines": {
-    "node": ">=18.19.0"
+    "node": "^26.15.1"
   },
   "scripts": {
-    "proxy": "ngrok http 3000",
-    "lint": "standard | snazzy",
+    "lint": "biome lint ./src",
     "start": "nub src/manny.js"
   },
   "dependencies": {
-    "@axiomhq/pino": "^2.0.0",
-    "@fastify/cors": "^9.0.1",
-    "@fastify/helmet": "^11.1.1",
-    "@fastify/rate-limit": "^9.1.0",
-    "@prisma/client": "^5.11.0",
-    "@sentry/node": "^7.106.0",
-    "discord.js": "^14.27.0",
-    "fastify": "^4.26.2",
-    "hiei.js": "^1.1.0",
-    "html-to-md": "^0.8.5",
-    "js-yaml": "^4.1.0",
+    "@discordjs/builders": "^1.16.0",
+    "@opentelemetry/core": "^2.12.2",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "7",
+    "@sentry/node": "^10.78.2",
+    "croner": "^11.2.1",
+    "discord.js": "^14.29.0",
+    "evlog": "^2.41.0",
+    "hiei.js": "2.0.0-beta.6",
     "ms": "^2.1.3",
-    "pino": "^10.4.0"
+    "pg": "^8.23.1"
   },
   "devDependencies": {
-    "ngrok": "^5.0.0-beta.2",
-    "pino-pretty": "^10.3.1",
-    "prisma": "^5.11.0",
-    "snazzy": "^9.0.0",
-    "standard": "^17.1.0"
+    "@biomejs/biome": "2.6.12",
+    "prisma": "7"
   }
 }

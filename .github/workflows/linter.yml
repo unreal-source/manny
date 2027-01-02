@@ -1,4 +1,4 @@
-name: Lint code with Standard
+name: Lint code with Biome
 
 on:
   push:
@@ -13,11 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout main branch
-      uses: actions/checkout@v3
-    - name: Run Standard
-      uses: actions/setup-node@v3
-      with:
-        node-version: '16'
-    - run: |
-        npm ci
-        npm run lint
+      uses: actions/checkout@v7
+    - name: Run Biome
+      uses: nubjs/setup-nub@v0
+    - run: nub install
+    - run: nub run lint

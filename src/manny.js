@@ -1,9 +1,20 @@
 import * as Sentry from '@sentry/node'
-import { GatewayIntentBits } from 'discord.js'
-import { HieiClient } from 'hiei.js'
-import api from './api/server.js'
+import { Client, GatewayIntentBits } from 'discord.js'
+import { createInteractionHandler, createEventHandler } from 'hiei.js'
+import { initLogger } from 'evlog'
+import { createSentryDrain } from 'evlog/sentry'
 
-const client = new HieiClient({
+initLogger({
+  env: { service: 'manny' },
+  drain: createSentryDrain()
+})
+
+Sentry.init({
+  environment: process.env.SENTRY_ENVIRONMENT,
+  dsn: process.env.SENTRY_DSN
+})
+
+const client = new Client({
   intents: [
     GatewayIntentBits.Guilds,
     GatewayIntentBits.GuildMembers,
@@ -15,12 +26,13 @@ const client = new HieiClient({
 
 client.suspects = new Map()
 
-Sentry.init({
-  environment: process.env.SENTRY_ENVIRONMENT,
-  dsn: process.env.SENTRY_DSN
+createInteractionHandler(client, {
+  commandsDirectory: 'src/interactions/commands',
+  modalsDirectory: 'src/interactions/modals'
+})
+
+createEventHandler(client, {
+  eventsDirectory: 'src/events'
 })
 
 await client.login(process.env.TOKEN)
-
-api.configure(client)
-api.start()
